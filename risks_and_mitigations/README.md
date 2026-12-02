@@ -8,9 +8,9 @@ v2 is the next iteration of the OWASP GenAI Data Security Risks and Mitigations.
 
 | Path | What it is |
 |---|---|
-| [`iteration_plan.md`](iteration_plan.md) | The full plan: what changes from v1, the scope statement, the ranking method, the roadmap |
-| [`entry_template.md`](entry_template.md) | The blank template every entry follows |
-| [`diagram_standard.md`](diagram_standard.md) | The standard for the diagram each entry will carry |
+| [`GDS-v2-overview.md`](GDS-v2-overview.md) | The overview: what changes from v1, the scope statement, the ranking method, the roadmap |
+| [`GDS-v2-entry-template.md`](GDS-v2-entry-template.md) | The blank template every entry follows |
+| [`GDS-v2-diagram-standard.md`](GDS-v2-diagram-standard.md) | The standard for the diagram each entry will carry |
 | [`entries/`](entries/) | One Markdown file per risk |
 | [`diagrams/`](diagrams/) | The diagram generator, one spec per entry, and the generated images |
 
@@ -73,7 +73,7 @@ An entry is at most 1,500 words, excluding references.
 | Community vote | 75% | Open to everyone, one ballot per person. Each voter ranks up to 10 entries; first choice scores 10 points, tenth scores 1. |
 | Incident cross-check | 25% | How often each entry appears in the [genai_incidents](https://github.com/emmanuelgjr/genai_incidents) index of publicly reported incidents |
 
-The two scores are put on a common scale and combined. Entries that public incident data cannot measure are placed by the vote alone. Details are in the [iteration plan](iteration_plan.md).
+The two scores are put on a common scale and combined. Entries that public incident data cannot measure are placed by the vote alone. Details are in the [overview](GDS-v2-overview.md).
 
 ## Timeline
 
@@ -90,7 +90,7 @@ The two scores are put on a common scale and combined. Entries that public incid
 Read the repository's [CONTRIBUTING.md](../../CONTRIBUTING.md) first. Then:
 
 - **Review an entry.** Each draft ends with conversion notes listing what needs checking. The most useful reviews confirm CVEs against their records, replace weak references and test the "What to do first" actions for plain language.
-- **Propose a new entry.** Copy [`entry_template.md`](entry_template.md) and open a pull request before 11 January 2027. A new entry must be specific to GenAI or agentic systems, cite at least one documented CVE, incident or piece of research, and offer mitigations at all three tiers.
+- **Propose a new entry.** Copy [`GDS-v2-entry-template.md`](GDS-v2-entry-template.md) and open a pull request before 11 January 2027. A new entry must be specific to GenAI or agentic systems, cite at least one documented CVE, incident or piece of research, and offer mitigations at all three tiers.
 - **Report a problem.** Open an issue naming the entry code.
 - **Vote.** The ballot opens on 2 February 2027.
 
