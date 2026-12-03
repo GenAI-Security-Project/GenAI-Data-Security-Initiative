@@ -1,4 +1,4 @@
-# GDS22:2027 — Derived Artifact Scope Loss (Lineage Leakage)
+# GDS23:2027 — Derived Artifact Scope Loss (Lineage Leakage)
 
 > A summary, embedding, memory or other artifact derived from restricted data is stored under a broader scope than its source, so users and agents denied the source can still read what was derived from it.
 
@@ -70,24 +70,24 @@ Preconditions: derived content is stored in a shared or broader scope; no lineag
 
 | ID | Control | Scope | Owner | Verification |
 |---|---|---|---|---|
-| GDS22-T1-01 | **Inventory derived stores:** Record every place the system writes derived content and the access scope of each. | Build | Data governance | Inventory lists every memory, index and cache, with readers |
-| GDS22-T1-02 | **Inherit the strictest label:** Label each derived item with the most restrictive classification of its inputs. | Build | Data and ML engineering | A summary built from a restricted column carries the restricted label |
-| GDS22-T1-03 | **No broader scope than the source:** Block writes of derived content into a scope wider than the narrowest input allows. | Build | Security | A write of restricted-derived content to team memory is rejected and logged |
+| GDS23-T1-01 | **Inventory derived stores:** Record every place the system writes derived content and the access scope of each. | Build | Data governance | Inventory lists every memory, index and cache, with readers |
+| GDS23-T1-02 | **Inherit the strictest label:** Label each derived item with the most restrictive classification of its inputs. | Build | Data and ML engineering | A summary built from a restricted column carries the restricted label |
+| GDS23-T1-03 | **No broader scope than the source:** Block writes of derived content into a scope wider than the narrowest input allows. | Build | Security | A write of restricted-derived content to team memory is rejected and logged |
 
 ### Tier 2 (Hardening)
 
 | ID | Control | Scope | Owner | Verification |
 |---|---|---|---|---|
-| GDS22-T2-01 | **Record lineage at derivation:** Store the source record or column identifiers with every derived item. | Build | Data and ML engineering | Each derived item lists its sources |
-| GDS22-T2-02 | **Check lineage on read:** Before returning a derived item, confirm the reader is entitled to every source it was derived from. | Build | Security | A user denied the source is denied the derived item, by ID lookup and by search |
-| GDS22-T2-03 | **Propagate revocations:** When access to a source is revoked or the source is deleted, re-evaluate or remove items derived from it. | Build | Data governance | Revoking a source makes its derived items unreadable to that user |
+| GDS23-T2-01 | **Record lineage at derivation:** Store the source record or column identifiers with every derived item. | Build | Data and ML engineering | Each derived item lists its sources |
+| GDS23-T2-02 | **Check lineage on read:** Before returning a derived item, confirm the reader is entitled to every source it was derived from. | Build | Security | A user denied the source is denied the derived item, by ID lookup and by search |
+| GDS23-T2-03 | **Propagate revocations:** When access to a source is revoked or the source is deleted, re-evaluate or remove items derived from it. | Build | Data governance | Revoking a source makes its derived items unreadable to that user |
 
 ### Tier 3 (Advanced)
 
 | ID | Control | Scope | Owner | Verification |
 |---|---|---|---|---|
-| GDS22-T3-01 | **Deny when lineage is unknown:** Treat derived items with missing or incomplete lineage as restricted until reviewed. | Build | Security | An item with no lineage record is not returned to a general reader |
-| GDS22-T3-02 | **Derived-leakage testing:** Add repeatable tests that seed restricted data, derive from it, and probe the derived store as a denied user, with controls for correct allows and denies. | Build | Security | Test suite runs in CI and reports leak rate per store |
+| GDS23-T3-01 | **Deny when lineage is unknown:** Treat derived items with missing or incomplete lineage as restricted until reviewed. | Build | Security | An item with no lineage record is not returned to a general reader |
+| GDS23-T3-02 | **Derived-leakage testing:** Add repeatable tests that seed restricted data, derive from it, and probe the derived store as a denied user, with controls for correct allows and denies. | Build | Security | Test suite runs in CI and reports leak rate per store |
 
 ## Known CVEs and exploits
 
