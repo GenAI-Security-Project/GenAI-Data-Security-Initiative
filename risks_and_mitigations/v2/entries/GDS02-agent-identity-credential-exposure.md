@@ -77,6 +77,7 @@ Preconditions: inherited or shared tokens; no per-agent identity; scopes granted
 | GDS02-T1-01 | **Least-privilege access:** Apply fine-grained role or attribute-based access, short-lived tokens, mutual TLS and just-in-time access to every agent. | Both | Security | No agent credential exceeds its task scope or the agreed lifetime |
 | GDS02-T1-02 | **Secret hygiene:** Keep all credentials in a vault with enforced rotation, and out of prompts, memory and logs. | Both | Security | Secret scan of prompts, logs and repositories finds no credentials |
 | GDS02-T1-03 | **Access logging:** Keep immutable logs of every agent-driven data access. | Both | Security | A sampled agent action can be traced to a log entry with its identity |
+| GDS02-T1-04 | **Authenticated agent endpoints:** Require authentication and origin checks on every agent server, tool server and LLM proxy that holds credentials, and never take a user's identity from a client-supplied header. | Build | Security | An unauthenticated, cross-origin or spoofed-identity request is rejected |
 
 ### Tier 2 (Hardening)
 
@@ -99,13 +100,14 @@ Preconditions: inherited or shared tokens; no per-agent identity; scopes granted
 
 | CVE | Product | Year | What it shows | Link |
 |---|---|---|---|---|
-| CVE-2025-54795 | Claude Code | 2025 | A command parsing error let an untrusted command run without the confirmation prompt | https://nvd.nist.gov/vuln/detail/CVE-2025-54795 |
+| CVE-2026-77776 | Headroom LLM proxy | 2026 | The proxy took the memory owner from a client-supplied user ID header, so any caller could read or write another user's stored memory | https://nvd.nist.gov/vuln/detail/CVE-2026-77776 |
+| CVE-2026-71416 | Headroom LLM proxy | 2026 | The proxy did not check the origin of WebSocket requests, so any web page could send LLM requests with its stored API key | https://nvd.nist.gov/vuln/detail/CVE-2026-71416 |
 
 ## Incidents and research
 
 | Name | Type | Year | What it shows | Link |
 |---|---|---|---|---|
-| Hugging Face Spaces secrets exposure | Incident | 2024 | Leaked platform tokens opened paths into AI data stores | No link given in v1 |
+| Hugging Face Spaces secrets exposure | Incident | 2024 | Leaked platform tokens opened paths into AI data stores | https://huggingface.co/blog/space-secrets-disclosure |
 
 ## Mappings
 
@@ -118,7 +120,7 @@ Preconditions: inherited or shared tokens; no per-agent identity; scopes granted
 
 ## References
 
-1. Wiz, "CVE-2025-54795", 2025. https://www.wiz.io/vulnerability-database/cve/cve-2025-54795
+1. VulnCheck, "Headroom proxy treats the client-supplied x-headroom-user-id header as an authenticated identity", 2026. https://www.vulncheck.com/advisories/headroom-proxy-treats-the-client-supplied-x-headroom-user-id-header-as-an-authenticated-identity
 2. OWASP GenAI Security Project, "Top 10 for Agentic Applications: ASI03 Identity and Privilege Abuse". https://genai.owasp.org
 3. IETF, "OAuth 2.0 Token Exchange" (RFC 8693), 2020. https://www.rfc-editor.org/rfc/rfc8693
 4. Model Context Protocol, "Authorization", 2026. https://modelcontextprotocol.io/specification/draft/basic/authorization
