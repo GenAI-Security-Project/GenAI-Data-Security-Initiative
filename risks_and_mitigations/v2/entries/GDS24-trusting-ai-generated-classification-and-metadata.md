@@ -97,7 +97,9 @@ Preconditions: AI labels or metadata drive access, masking, retention or residen
 
 ## Known CVEs and exploits
 
-None. The weakness is in how organizations trust AI output, not in one product.
+| CVE | Product | Year | What it shows | Link |
+|---|---|---|---|---|
+| CVE-2026-56349 | n8n Guardrail node | 2026 | Crafted input got past an LLM check that decided whether content could pass, so the content steered its own verdict | https://www.cve.org/CVERecord?id=CVE-2026-56349 |
 
 ## Incidents and research
 
