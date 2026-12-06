@@ -107,6 +107,15 @@ Same process as above, but no validation run needed. Documentation improvements 
 
 **Be descriptive in PRs.** Explain what you're contributing, why it matters, and which workstream it supports. A sentence or two is enough — reviewers will take it from there.
 
+### Credit and vendor neutrality
+
+This is a vendor-neutral OWASP project. Reviewers check the merged files, not only the PR description, against these rules:
+
+- **Credit is your name only.** Where a schema has a `contributor` (or changelog `author`) field, put your name and, if you like, one ORCID iD. Don't add affiliation, organization or URL fields. Organization or project names can't be authors; use the person's name.
+- **No promotional links.** Merged files (dataset entries, references, READMEs, mapping files, code comments) must not link to your blog, company, product, scanner or tool, newsletter, or social profiles.
+- **Your own sources need outside standing.** Your own corpus, dataset, taxonomy, benchmark or project isn't accepted as a framework, reference, evidence source or required dependency unless it is independently established (more than one maintainer, adoption outside your own work). Contribute the material itself as your own original work under this repository's license instead. If you contribute material from an existing source whose license requires attribution (e.g. CC BY), keep the attribution to the minimum the license needs: author name, title, license and one identifier such as a DOI. No marketing text.
+- **Public incidents:** an organization appears only as the incident's subject, never as a sponsor, detector or vendor. A write-up by you or your employer can't be the only source, and the wording must be your own (no text copied from other incident databases).
+
 ---
 
 ## Code of Conduct
