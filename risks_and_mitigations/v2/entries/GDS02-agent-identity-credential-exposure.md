@@ -78,6 +78,7 @@ Preconditions: inherited or shared tokens; no per-agent identity; scopes granted
 | GDS02-T1-02 | **Secret hygiene:** Keep all credentials in a vault with enforced rotation, and out of prompts, memory and logs. | Both | Security | Secret scan of prompts, logs and repositories finds no credentials |
 | GDS02-T1-03 | **Access logging:** Keep immutable logs of every agent-driven data access. | Both | Security | A sampled agent action can be traced to a log entry with its identity |
 | GDS02-T1-04 | **Authenticated agent endpoints:** Require authentication and origin checks on every agent server, tool server and LLM proxy that holds credentials, and never take a user's identity from a client-supplied header. | Build | Security | An unauthenticated, cross-origin or spoofed-identity request is rejected |
+| GDS02-T1-05 | **Retention set by inquiry, not by identity:** Retain access records for the period regulators and contracts require, independent of the agent's lifetime. | Both | Privacy and legal | Records retrievable for an agent destroyed last quarter |
 
 ### Tier 2 (Hardening)
 
@@ -95,6 +96,9 @@ Preconditions: inherited or shared tokens; no per-agent identity; scopes granted
 |---|---|---|---|---|
 | GDS02-T3-01 | **Agent identity infrastructure:** Give every agent, including ephemeral ones, its own PKI-backed identity and require signed requests. | Both | Security | Every request in a sampled trace carries a valid per-agent signature |
 | GDS02-T3-02 | **Machine-to-machine identity:** For tasks with no human behind them, use client credentials or workload identity federation that limit scope at issuance; for tasks done for a person, use delegated tokens that name both the person and the agent. | Both | Data and ML engineering | No autonomous flow uses a person's grant, and no flow done for a person uses the agent's identity alone |
+| GDS02-T3-03 | **Coverage testing across invocation paths:** Test that logging covers every path to the data, including prompt variations that change how a tool is invoked. | Build | Security | A varied request produces the same access record as the standard one |
+| GDS02-T3-04 | **Fail closed on unrecordable access:** Refuse a data operation that cannot be recorded rather than performing it unrecorded. | Build | Data and ML engineering | With the log sink down, a test access is refused |
+| GDS02-T3-05 | **Reconstruction drill:** Periodically answer, from the records alone, which agents reached a randomly chosen record, under whose authority and when. | Build | Security | Answered without querying live identity state |
 
 ## Known CVEs and exploits
 
@@ -108,6 +112,7 @@ Preconditions: inherited or shared tokens; no per-agent identity; scopes granted
 | Name | Type | Year | What it shows | Link |
 |---|---|---|---|---|
 | Hugging Face Spaces secrets exposure | Incident | 2024 | Leaked platform tokens opened paths into AI data stores | https://huggingface.co/blog/space-secrets-disclosure |
+| Microsoft 365 Copilot audit-log omission | Incident | 2025 | An assistant read and summarized a file while the tenant's access record stayed silent, so the reach of the access could not be established after the fact. Alleged, on a single researcher disclosure with no vendor statement | https://incidentdatabase.ai/cite/1218/ |
 
 ## Mappings
 
