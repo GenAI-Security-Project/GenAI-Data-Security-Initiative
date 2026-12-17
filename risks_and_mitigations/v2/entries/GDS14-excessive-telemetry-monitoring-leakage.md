@@ -114,7 +114,7 @@ Preconditions: body-level logging on by default; broad search and export rights;
 
 1. OpenAI, "What to know about a recent Mixpanel security incident", 2025. https://openai.com/index/mixpanel-incident/
 2. Datadog, "LLM Observability" documentation. https://docs.datadoghq.com/llm_observability/
-3. Datadog, "Prompt tracking for LLM applications". https://docs.datadoghq.com/llm_observability/monitoring/prompt_tracking/
+3. OpenTelemetry, "Semantic conventions for GenAI client inference spans," prompt name, version, and opt-in template variables. https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/registry/spans/gen_ai.client.inference.md
 4. Datadog, "LLM Observability" product page. https://www.datadoghq.com/product/llm-observability/
 ---
 
