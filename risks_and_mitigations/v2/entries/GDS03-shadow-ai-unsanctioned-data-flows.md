@@ -77,7 +77,7 @@ Preconditions: unapproved tools reachable from corporate devices; no approved al
 | GDS03-T1-01 | **Shadow AI policy:** Publish rules on allowed and prohibited AI tools, acceptable inputs, redaction and the consequences of non-compliance. | Build | Security | Policy published and staff acknowledgement recorded |
 | GDS03-T1-02 | **Central AI service catalog:** Require registration and a security and privacy review before any AI tool is used. | Build | Security | Every AI tool found in use has a completed review in the catalog |
 | GDS03-T1-03 | **Vendor contracts:** Hold approved AI vendors to terms on retention, training opt-out, cross-border transfer and incident notification. | Buy | Procurement | Signed terms on file for each approved vendor |
-| GDS03-T1-04 | **DLP and CASB controls:** Detect and block uploads of sensitive data to unapproved AI endpoints. | Buy | Security | A test upload of marked data to an unapproved AI domain is blocked |
+| GDS03-T1-04 | **DLP, CASB and egress logging:** Detect and block uploads of sensitive data to unapproved AI endpoints, and log DNS queries and TLS server names at egress to see AI traffic that bypasses the CASB, such as direct API calls from scripts, desktop apps and agents. | Both | Security | A test upload of marked data to an unapproved AI domain is blocked, and a direct API call to that domain from a test script appears in the egress logs with the device that made it |
 
 ### Tier 2 (Hardening)
 
@@ -92,7 +92,7 @@ Preconditions: unapproved tools reachable from corporate devices; no approved al
 
 | ID | Control | Scope | Owner | Verification |
 |---|---|---|---|---|
-| GDS03-T3-01 | **Continuous shadow AI discovery:** Run automated, ongoing discovery of unsanctioned AI use across endpoints, network egress and SaaS access logs. | Both | Security | Regular discovery report; new tools triaged within the agreed time |
+| GDS03-T3-01 | **Continuous shadow AI discovery:** Run automated, ongoing discovery of unsanctioned AI use across endpoints, network egress and SaaS access logs, and compare what it finds with the AI service catalog. | Both | Security | On a set schedule, a test client calls an AI API domain that is not in the catalog; the next discovery run lists the domain and the client from DNS, TLS server name or proxy logs, and the finding is triaged within the agreed time |
 | GDS03-T3-02 | **AI procurement integration:** Build AI security and privacy gates into procurement so AI features inside wider SaaS products are caught at onboarding. | Build | Procurement | Every onboarding and renewal record includes the AI review |
 
 ## Known CVEs and exploits
@@ -103,6 +103,7 @@ None. This is a governance and behaviour risk, seen repeatedly in public inciden
 
 | Name | Type | Date | What it shows | Link |
 |---|---|---|---|---|
+| Canale and Soulis, "Detecting Shadow AI: Unsanctioned LLM Agents on Enterprise Endpoints" | Research | 11/10/2026 | In a small controlled test, agents behind shared CDNs were attributed by host name only while the endpoint's DNS cache held the name; the authors note that Encrypted Client Hello hides the server name | https://arxiv.org/abs/2611.12377 |
 | Samsung Electronics ChatGPT source-code and transcript leaks | Incident | 03/30/2023 | Engineers pasted proprietary semiconductor source code and internal meeting notes into a public chatbot within weeks of being permitted to use it, prompting an enterprise-wide ban on consumer GenAI tools | https://techcrunch.com/2023/05/02/samsung-bans-use-of-generative-ai-tools-like-chatgpt-after-april-internal-data-leak/ |
 
 ## Mappings
@@ -116,17 +117,14 @@ None. This is a governance and behaviour risk, seen repeatedly in public inciden
 
 ## References
 
-1. Palo Alto Networks, "What Is Shadow AI? How It Happens and What to Do About It". https://www.paloaltonetworks.ca/cyberpedia/what-is-shadow-ai
-2. IBM, "Four Ways Your Organization Can Lower the Security Risk From Shadow AI". https://www.ibm.com/think/insights/security-risk-shadow-AI
-3. SoSafe, "How leaders can govern Shadow AI". https://sosafe-awareness.com/blog/shadow-ai-risks-culture-safe-ai-use/
-4. GDT, "Why you need to address Shadow AI, and how to get started". https://gdt.com/blog/why-you-need-to-address-shadow-ai-and-how-to-get-started/
-5. BDO, "Shadow AI: The Next Generation of Shadow IT". No link given in v1.
-6. TechCrunch, "Samsung bans use of generative AI tools like ChatGPT after April internal data leak", May 2023. https://techcrunch.com/2023/05/02/samsung-bans-use-of-generative-ai-tools-like-chatgpt-after-april-internal-data-leak/
+1. NIST, "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile" (NIST AI 600-1), 2024. https://doi.org/10.6028/NIST.AI.600-1
+2. NIST, "Security and Privacy Controls for Information Systems and Organizations" (SP 800-53 Rev. 5), 2020. https://doi.org/10.6028/NIST.SP.800-53r5
+3. J. Canale and F. Soulis, "Detecting Shadow AI: Unsanctioned LLM Agents on Enterprise Endpoints", 2026. https://arxiv.org/abs/2611.12377
+4. TechCrunch, "Samsung bans use of generative AI tools like ChatGPT after April internal data leak", May 2023. https://techcrunch.com/2023/05/02/samsung-bans-use-of-generative-ai-tools-like-chatgpt-after-april-internal-data-leak/
 ---
 
 ## Conversion notes (delete before publishing)
 
-- CVEs, incidents and references are carried over from v1 and have not yet been checked against their records.
+- The Samsung incident row has not yet been checked against its record. References were replaced with standards and research in review.
 - Loss types, owners, verification checks, "What to do first" and mappings are new in v2 and need subject-matter review.
 - Scenario 2 is new, built from v1's description of AI features added to procured applications.
-- v1 records no specific public incident for this entry; one should be added.
