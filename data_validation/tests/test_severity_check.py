@@ -58,3 +58,18 @@ def test_score_without_vector_warns():
 
 def test_no_cvss_is_fine():
     assert levels({"qualitative": "High"}) == []
+
+
+def test_wrong_type_vector_is_an_error_not_a_crash():
+    assert levels({"cvss_v3_vector": 7.5}) == [ERROR]
+    assert levels({"cvss_v4_vector": ["CVSS:4.0"]}) == [ERROR]
+
+
+def test_wrong_type_score_is_an_error_not_a_crash():
+    assert levels({"cvss_v3_score": "8.8", "cvss_v3_vector": V3}) == [ERROR]
+    assert levels({"cvss_v3_score": True}) == [ERROR]
+
+
+def test_wrong_type_score_with_a_vector_still_checks_the_band():
+    """The vector is authoritative, so the band check runs on its score."""
+    assert levels({"qualitative": "Low", "cvss_v3_score": "8.8", "cvss_v3_vector": V3}) == [ERROR, ERROR]

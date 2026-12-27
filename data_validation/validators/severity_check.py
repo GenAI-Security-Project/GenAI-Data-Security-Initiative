@@ -2,7 +2,8 @@
 Checks CVSS scores against their vectors and the qualitative rating against
 the FIRST rating scale, in any record's "severity" object.
 
-ERROR: a CVSS v3.x or v4.0 vector that does not parse; a score that differs
+ERROR: a CVSS v3.x or v4.0 vector that does not parse (or is not a string);
+       a score that is not a number; a score that differs
        from the base score its vector produces (by more than 0.05); a
        qualitative rating that is not the FIRST band of the CVSS score
        (None 0.0, Low 0.1-3.9, Medium 4.0-6.9, High 7.0-8.9,
@@ -20,6 +21,7 @@ from __future__ import annotations
 import argparse
 import sys
 from pathlib import Path
+from typing import TypeGuard
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -61,14 +63,25 @@ def _computed(version: str, vector: str) -> float:
     return cvss3_base_score(vector)
 
 
+def _is_number(value) -> TypeGuard[int | float]:
+    """A JSON number: int or float, but not a bool (true would read as 1.0)."""
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
 def check_severity(path: Path, pointer: str, sev: dict) -> list[Finding]:
     findings: list[Finding] = []
     loc = f"{pointer}/severity"
     scores: dict[str, float] = {}
     for version in ("v3", "v4"):
         score, vector = sev.get(f"cvss_{version}_score"), sev.get(f"cvss_{version}_vector")
+        if score is not None and not _is_number(score):
+            findings.append(Finding(ERROR, CHECK, path, f"{loc}/cvss_{version}_score",
+                                    f"score must be a number, not {type(score).__name__}"))
+            score = None
         if vector is not None:
             try:
+                if not isinstance(vector, str):
+                    raise CVSSError(f"must be a string, not {type(vector).__name__}")
                 computed = _computed(version, vector)
             except CVSSError as exc:
                 findings.append(Finding(ERROR, CHECK, path, f"{loc}/cvss_{version}_vector", f"not a valid CVSS vector: {exc}"))
@@ -81,7 +94,7 @@ def check_severity(path: Path, pointer: str, sev: dict) -> list[Finding]:
         elif score is not None:
             findings.append(Finding(WARN, CHECK, path, f"{loc}/cvss_{version}_score",
                                     "score has no vector, so it cannot be checked; add the vector"))
-        if isinstance(score, (int, float)):
+        if _is_number(score):
             scores[version] = float(score)
     qualitative = sev.get("qualitative")
     basis = "v4" if "v4" in scores else "v3" if "v3" in scores else None
