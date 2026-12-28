@@ -3,4 +3,4 @@
 ruff>=0.17.8
 mypy>=2.5.0
 pytest-cov>=5.0
-types-PyYAML>=6.0.12.20261217
+types-PyYAML>=6.0.12.20261223
