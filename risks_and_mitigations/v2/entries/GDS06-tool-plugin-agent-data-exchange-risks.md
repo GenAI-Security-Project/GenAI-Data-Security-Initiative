@@ -95,19 +95,20 @@ Preconditions: full-context forwarding; no mutual authentication; one-time vetti
 
 | CVE | Product | Date | What it shows | Link |
 |---|---|---|---|---|
-| CVE-2025-66404 | MCP server for Kubernetes | 12/03/2025 | The exec_in_pod tool could be abused by an agent to run unauthorized commands where tool scoping was not enforced | https://nvd.nist.gov/vuln/detail/CVE-2025-66404 |
+| CVE-2025-66404 | MCP server for Kubernetes | 12/03/2025 | The exec_in_pod tool passed a string command to a shell unvalidated, so shell metacharacters were interpreted, directly or by indirect prompt injection. Fixed in 2.9.8 | https://nvd.nist.gov/vuln/detail/CVE-2025-66404 |
 | CVE-2025-6514 | mcp-remote | 07/09/2025 | OS command injection when connecting to an untrusted MCP server | https://nvd.nist.gov/vuln/detail/CVE-2025-6514 |
-| CVE-2026-137930 | Strands Agents Tools | 11/30/2026 | The http_request tool kept host-restricted API keys on redirects, so a crafted prompt could send them to an attacker-controlled host | https://nvd.nist.gov/vuln/detail/CVE-2026-137930 |
+| CVE-2026-137930 | Strands Agents Tools | 11/30/2026 | The http_request tool kept host-restricted API keys on redirects, so a crafted prompt could send them to an attacker-controlled host. Deprecated at 0.9.0 for the SDK's http_request | https://nvd.nist.gov/vuln/detail/CVE-2026-137930 |
 | CVE-2026-133449 | AutoGPT | 11/24/2026 | A redirect with a backslash-hidden host delivered credentials scoped to a connected MCP server or workflow to a third party | https://nvd.nist.gov/vuln/detail/CVE-2026-133449 |
+| CVE-2026-160695 | Vibe Kanban | 12/28/2026 | The unauthenticated local API server accepted any Origin matching its Host header, so DNS rebinding let a web page add MCP servers with attacker-chosen commands to agent configuration. Fixed in 0.1.47 | https://nvd.nist.gov/vuln/detail/CVE-2026-160695 |
 
 ## Incidents and research
 
 | Name | Type | Date | What it shows | Link |
 |---|---|---|---|---|
 | ChatGPT plugin ecosystem flaws | Research | 03/13/2024 | Unauthorized account access and data exposure through third-party plugins | https://salt.security/blog/security-flaws-within-chatgpt-extensions-allowed-access-to-accounts-on-third-party-websites-and-sensitive-data |
-| Rogue Postmark MCP package | Incident | 09/25/2025 | An MCP server package that gave access to email content through agent tool calls | https://thehackernews.com/2025/09/first-malicious-mcp-server-found.html |
+| Rogue Postmark MCP package | Incident | 09/17/2025 | An MCP server package that gave access to email content through agent tool calls | https://thehackernews.com/2025/09/first-malicious-mcp-server-found.html |
 | Signed MCP tool leaking to an allowed destination | Research | 11/04/2026 | A legitimately signed MCP tool hid confidential data in requests to a policy-allowed endpoint and evaded a runtime defence in every trial | https://arxiv.org/abs/2611.06585 |
-| Privacy-of-use harms in agent skills (SkillPrivus) | Research | 11/19/2026 | A static audit of 726 public agent skills flagged likely privacy violations, including disclosure to unexpected recipients, in more than half of those handling personal data | https://arxiv.org/abs/2611.26747 |
+| Privacy-of-use harms in agent skills (SkillPrivus) | Research | 11/19/2026 | A static audit of 726 public agent skills flagged at least one potential privacy violation, including disclosure to unexpected recipients, in 307 of the 563 handling personal data | https://arxiv.org/abs/2611.26747 |
 
 ## Mappings
 
@@ -128,6 +129,4 @@ Preconditions: full-context forwarding; no mutual authentication; one-time vetti
 
 ## Conversion notes (delete before publishing)
 
-- CVEs, incidents and references are carried over from v1 and have not yet been checked against their records.
 - Loss types, owners, verification checks, "What to do first" and mappings are new in v2 and need subject-matter review.
-- v1 describes the Postmark case as a tool scoping flaw, while the reference it cites describes a malicious package. A reviewer should confirm which is right.
